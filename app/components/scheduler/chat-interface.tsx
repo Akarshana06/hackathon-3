@@ -1,18 +1,17 @@
 "use client"
 
-import type React from "react"
-
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Send, Loader } from "lucide-react"
-import MessageBubble from "@/components/scheduler/message-bubble"
+import MessageBubble from "./message-bubble"
+import { useLanguage } from "@/contexts/language-context"
 
 interface ChatInterfaceProps {
   onSubmit: (symptoms: string, data: any) => void
-  language: string
 }
 
-export default function ChatInterface({ onSubmit, language }: ChatInterfaceProps) {
+export default function ChatInterface({ onSubmit }: ChatInterfaceProps) {
+  const { language } = useLanguage()
   const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([
     {
       role: "assistant",

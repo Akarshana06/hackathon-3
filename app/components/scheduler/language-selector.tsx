@@ -2,26 +2,29 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Globe } from "lucide-react"
+import { useLanguage } from "@/contexts/language-context"
+import { Language } from "@/lib/translations"
 
-interface LanguageSelectorProps {
-  value: string
-  onChange: (lang: string) => void
-}
+export default function LanguageSelector() {
+  const { language, setLanguage } = useLanguage()
+  
+  const LANGUAGES = [
+    { code: "en" as const, name: "English" },
+    { code: "es" as const, name: "Español" },
+    { code: "fr" as const, name: "Français" },
+    { code: "de" as const, name: "Deutsch" },
+    { code: "zh" as const, name: "中文" },
+    { code: "hi" as const, name: "हिन्दी" },
+  ]
 
-const LANGUAGES = [
-  { code: "en", name: "English" },
-  { code: "es", name: "Español" },
-  { code: "fr", name: "Français" },
-  { code: "de", name: "Deutsch" },
-  { code: "zh", name: "中文" },
-  { code: "hi", name: "हिन्दी" },
-]
+  const handleLanguageChange = (newLanguage: string) => {
+    setLanguage(newLanguage as Language);
+  };
 
-export default function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
   return (
     <div className="flex items-center gap-2">
       <Globe className="w-4 h-4 text-muted-foreground" />
-      <Select value={value} onValueChange={onChange}>
+      <Select value={language} onValueChange={handleLanguageChange}>
         <SelectTrigger className="w-[140px] bg-background border-border">
           <SelectValue />
         </SelectTrigger>
